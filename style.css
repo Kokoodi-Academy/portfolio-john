@@ -44,27 +44,113 @@ button{
 
 header{
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    background-color: #420D09;
-    padding: 1rem;
+    gap: 1rem;
+    background: linear-gradient(90deg, var(--primary_color), rgba(60, 3, 7, 0.92));
+    padding: 1.2rem 1.5rem;
+    min-height: 84px;
+}
+
+.brand{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.brand-logo{
+    display: block;
+    width: clamp(2.4rem, 2.8vw, 3.1rem);
+    height: auto;
 }
 
 .primary_nav{
-width: 15rem;
-border-radius: 20px;
-border: solid 2px var(--light_color);
-background-image: linear-gradient(to right, var(--primary_color)50%, #BC2C1A ) ;
+    width: min(32rem, 50vw);
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(6px);
 }
+
 .nav-items{
-    padding: 0.6rem;
     display: flex;
-    justify-content: space-between;
-    color: var(--light_color);
-    
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.7rem;
+}
+
+.nav-item{
+    flex: 1 1 0;
+    text-align: center;
 }
 
 .nav-item a{
-    color: var(--light_color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.7rem 1.2rem;
+    border-radius: 999px;
+    transition: all 0.2s ease;
+}
+
+.nav-item.active a,
+.nav-item a:hover{
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+.header-actions{
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.icon-btn{
+   display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 10rem;
+    height: 2.8rem;
+    border-radius: 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.04);
+    color: #ffffff;
+}
+.burger{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.04);
+    color: #ffffff;
+}
+
+.search-icon {
+    position: relative;
+    display: inline-block;
+    width: 0.95rem;
+    height: 0.95rem;
+    border: 2px solid #fff;
+    border-radius: 50%;
+}
+
+.search-icon::after {
+    content: "";
+    position: absolute;
+    width: 0.45rem;
+    height: 2px;
+    background: #fff;
+    border-radius: 2px;
+    right: -0.35rem;
+    bottom: -0.12rem;
+    transform: rotate(45deg);
 }
 
 .logo{
@@ -79,16 +165,14 @@ background-image: linear-gradient(to right, var(--primary_color)50%, #BC2C1A ) ;
     justify-content: center;
     align-items: center;
     gap: 5px;
-    width: 2rem;
-    height: 2rem;
-    background: none;
-    border: none;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.25);
     cursor: pointer;
 }
 
 .burger-bar{
     display: block;
-    width: 24px;
+    width: 18px;
     height: 2px;
     background-color: var(--light_color);
     border-radius: 2px;
@@ -99,32 +183,78 @@ background-image: linear-gradient(to right, var(--primary_color)50%, #BC2C1A ) ;
     top: 0;
     right: 0;
     z-index: 100;
-    width: 260px;
+    width: min(22rem, 82vw);
     max-width: 80%;
     height: 100vh;
-    background-color: var(--primary_color);
+    background: linear-gradient(180deg, rgba(31, 0, 0, 0.98), rgba(54, 7, 8, 0.98));
     transform: translateX(100%);
     transition: transform 0.3s ease-in-out;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 1.5rem;
-    padding: 1.5rem;
+    padding: 1.25rem 1rem 1.5rem;
     box-shadow: -4px 0 24px rgba(0, 0, 0, 0.25);
+}
+
+.sidebar-brand {
+    font-size: clamp(1.8rem, 5vw, 2.4rem);
+    display: inline-block;
+    width: fit-content;
+    padding-left: 0.25rem;
 }
 
 .sidebar.open{
     transform: translateX(0);
 }
 
-.sidebar .primary_nav{
+.sidebar .primary_nav,
+.sidebar-nav {
     width: 100%;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.04);
 }
 
 .sidebar .nav-items{
     flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
+    align-items: stretch;
+    gap: 0.65rem;
+    padding: 0.75rem;
+}
+
+.sidebar .nav-item{
+    flex: none;
+    width: 100%;
+    text-align: left;
+}
+
+.sidebar .nav-item a{
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.sidebar .nav-item.active a,
+.sidebar .nav-item a:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+.close-button{
+    margin-top: auto;
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    border-radius: 999px;
+    padding: 0.7rem 1.1rem;
+    font-weight: 600;
 }
 
 /* Buttons */
@@ -213,7 +343,7 @@ background-image: linear-gradient(to right, var(--primary_color)50%, #BC2C1A ) ;
 /* Projects */
 
 .projects{
-    padding: 4rem 2rem;
+    padding: 2rem 2rem;
     text-align: center;
 }
 
@@ -274,7 +404,7 @@ background-image: linear-gradient(to right, var(--primary_color)50%, #BC2C1A ) ;
 .project_cards{
     scroll-snap-align: start;
     flex: 0 0 300px;
-    max-width: 340px;
+    max-width: 400px;
     text-align: left;
     background-color: #ffffff;
     border-radius: 16px;
@@ -449,7 +579,7 @@ html{
 @media (max-width: 600px){
     /* Swap the full nav/button for the burger + sliding sidebar */
     header > .primary_nav,
-    header > .btn-outline{
+    .header-actions > .icon-btn{
         display: none;
     }
 
